@@ -26,13 +26,15 @@ There are three tasks in total. Please attempt all of them.
 
 **Task 1 and 2 involve writing code. Task 3 does not.**
 
+---
+
 ### Task 1
 When a user selects an accounting record, subtract its value from the remaining total shown at the top.
 
+---
+
 ### Task 2
 When the screen first loads, if a single accounting record matches the total exactly, select it automatically.
-
----
 
 Don't overthink the scope, but don't hold back either. How you structure your solution, what patterns you reach for, and the decisions you make along the way are all fair game for conversation.
 
