@@ -28,17 +28,33 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
 
         public void bind(MatchItem matchItem) {
             mainText.setText(matchItem.getPaidTo());
-            total.setText(Float.toString(matchItem.getTotal()));
+            total.setText(AmountUtils.formatAmount(matchItem.getTotal()));
             subtextLeft.setText(matchItem.getTransactionDate());
             subtextRight.setText(matchItem.getDocType());
         }
 
     }
 
-    private List<MatchItem> matchItems;
+    private final List<MatchItem> matchItems;
+    private final MatchSelectionTracker selectionTracker = new MatchSelectionTracker();
+    private OnMatchSelectionChangedListener selectionChangedListener;
 
     public MatchAdapter(List<MatchItem> matchItems) {
         this.matchItems = matchItems;
+    }
+
+    public void setOnMatchSelectionChangedListener(OnMatchSelectionChangedListener listener) {
+        this.selectionChangedListener = listener;
+    }
+
+    public void setSelected(MatchItem item, boolean selected) {
+        selectionTracker.setSelected(item, selected);
+
+        int position = matchItems.indexOf(item);
+        if (position >= 0) {
+            notifyItemChanged(position);
+        }
+        notifySelectionChanged();
     }
 
     @Override
@@ -52,11 +68,24 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
     public void onBindViewHolder(ViewHolder holder, int position) {
         MatchItem matchItem = matchItems.get(position);
         holder.bind(matchItem);
+
+        CheckedListItem listItem = (CheckedListItem) holder.itemView;
+        listItem.setChecked(selectionTracker.isSelected(matchItem));
+        holder.itemView.setOnClickListener(v -> {
+            boolean currentlySelected = selectionTracker.isSelected(matchItem);
+            setSelected(matchItem, !currentlySelected);
+        });
     }
 
     @Override
     public int getItemCount() {
         return matchItems.size();
+    }
+
+    private void notifySelectionChanged() {
+        if (selectionChangedListener != null) {
+            selectionChangedListener.onSelectionChanged(selectionTracker.getSelectedTotal());
+        }
     }
 
 }

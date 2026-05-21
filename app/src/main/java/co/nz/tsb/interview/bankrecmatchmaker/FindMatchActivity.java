@@ -15,31 +15,58 @@ public class FindMatchActivity extends AppCompatActivity {
 
     public static final String TARGET_MATCH_VALUE = "co.nz.tsb.interview.target_match_value";
 
+    private TextView matchText;
+    private RecyclerView recyclerView;
+    private float targetAmount;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_find_match);
+        init();
+        recyclerView();
+    }
 
+    //Setting up the variables
+    private void init() {
         Toolbar toolbar = findViewById(R.id.toolbar);
-        TextView matchText = findViewById(R.id.match_text);
-        RecyclerView recyclerView = findViewById(R.id.recycler_view);
+        matchText = findViewById(R.id.match_text);
+        recyclerView = findViewById(R.id.recycler_view);
 
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle(R.string.title_find_match);
 
-
-        float target = getIntent().getFloatExtra(TARGET_MATCH_VALUE, 10000f);
-        matchText.setText(getString(R.string.select_matches, (int) target));
-
-        recyclerView.setHasFixedSize(true);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        List<MatchItem> items = buildMockData();
-        final MatchAdapter adapter = new MatchAdapter(items);
-
-        recyclerView.setAdapter(adapter);
+        targetAmount = getIntent().getFloatExtra(TARGET_MATCH_VALUE, 495f);
     }
 
+    //Recycler View with adapter initialised
+    private void recyclerView() {
+        recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        List<MatchItem> items = buildMockData();
+        MatchAdapter adapter = new MatchAdapter(items);
+
+        adapter.setOnMatchSelectionChangedListener(selectedTotal ->
+                updateRemainingTotal(targetAmount - selectedTotal));
+
+        recyclerView.setAdapter(adapter);
+
+        MatchItem uniqueExactMatch = MatchFinder.findUniqueExactMatch(items, targetAmount);
+        if (uniqueExactMatch != null) {
+            adapter.setSelected(uniqueExactMatch, true);
+        } else {
+            updateRemainingTotal(targetAmount);
+        }
+    }
+
+    // Update the remaining value
+    private void updateRemainingTotal(float remaining) {
+        matchText.setText(getString(R.string.select_matches, remaining));
+    }
+
+    // Data for Invoice.
     private List<MatchItem> buildMockData() {
         List<MatchItem> items = new ArrayList<>();
         items.add(new MatchItem("City Limousines", "30 Aug", 249.00f, "Sales Invoice"));
