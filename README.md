@@ -59,6 +59,7 @@ Come ready to walk us through your thinking during the interview.
 - How long you spend is up to you. We're not timing you, but we'd rather see considered work than exhaustive work.
 
 --------------------------------- ## From Developer ## --------------------------------------
+
 ## Assumptions & Design Decisions:
 
 - Selection state is managed in-memory within the adapter for simplicity.
@@ -71,6 +72,7 @@ Come ready to walk us through your thinking during the interview.
 ## Additional
 - I’ve kept the remaining amount allowing negative values for now, as it clearly surfaces over-selection in the UI. An alternative approach would be to prevent the value from going below zero or block further selection once the limit is reached, depending on the desired product behaviour.
 
+I have added Junit test for the possible tests for the logics and UI.
 
 Task 3 - 
 I would first filter out any records greater than the target amount to reduce the search space, and optionally sort the remaining values in accending or decending order to improve pruning efficiency. However, since this is not a contiguous subarray problem, a sliding window approach would not be sufficient. The correct approach will be a subset-sum style backtracking algorithm that explores include/exclude decisions for each record. I would also add pruning when the running total exceeds the target to improve performance.
