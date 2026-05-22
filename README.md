@@ -57,3 +57,28 @@ Come ready to walk us through your thinking during the interview.
 - Jot down any questions or assumptions as you go. We'll want to hear about them.
 - Feel free to restructure, refactor, or add to what's here. It's your codebase for this exercise.
 - How long you spend is up to you. We're not timing you, but we'd rather see considered work than exhaustive work.
+
+--------------------------------- ## From Developer ## --------------------------------------
+
+## Assumptions & Design Decisions:
+
+- Selection state is managed in-memory within the adapter for simplicity.
+- Remaining total is derived from selected items rather than stored directly to avoid state inconsistencies.
+- Negative remaining values are allowed to indicate over-selection in the reconciliation flow.
+- Auto-selection is applied only when there is a single exact match to avoid ambiguity.
+- Float values are used for simplicity, with helper methods to mitigate precision issues.
+- Item identity is based on a stable ID to avoid issues with list position changes.
+
+## Additional
+- I’ve kept the remaining amount allowing negative values for now, as it clearly surfaces over-selection in the UI. An alternative approach would be to prevent the value from going below zero or block further selection once the limit is reached, depending on the desired product behaviour.
+
+- Since the existing project was representing money as Float, but in production level i would prefer BigDecimal to keep the amount accurate.
+- I have added Junit test for the possible tests for the logics and UI.
+- I have binded the view and data for simple and maintainable way using View binding and Data binding.
+- Although I’m comfortable with Kotlin, I chose to continue in Java because the existing project structure and implementation were already Java-based.
+
+## Task 3
+
+- I would first filter out any records greater than the target amount to reduce the search space, and optionally sort the remaining values in accending or decending order to improve pruning efficiency. However, since this is not a contiguous subarray problem, a sliding window approach would not be sufficient. The correct approach will be a subset-sum style backtracking algorithm that explores include/exclude decisions for each record. I would also add pruning when the running total exceeds the target to improve performance.
+
+- O(2ⁿ) in the worst case // However, with filtering, sorting, and pruning, the practical performance is often much better for Dataset. 

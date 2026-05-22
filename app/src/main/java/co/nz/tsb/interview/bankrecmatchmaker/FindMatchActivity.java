@@ -1,45 +1,70 @@
 package co.nz.tsb.interview.bankrecmatchmaker;
 
 import android.os.Bundle;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
+import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import co.nz.tsb.interview.bankrecmatchmaker.databinding.ActivityFindMatchBinding;
 
 public class FindMatchActivity extends AppCompatActivity {
 
     public static final String TARGET_MATCH_VALUE = "co.nz.tsb.interview.target_match_value";
 
+    private ActivityFindMatchBinding binding;
+    private float targetAmount;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_find_match);
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_find_match);
+        init();
+        setupRecyclerView();
+    }
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        TextView matchText = findViewById(R.id.match_text);
-        RecyclerView recyclerView = findViewById(R.id.recycler_view);
-
-        setSupportActionBar(toolbar);
+    
+    //Initialising the Widgets and Variables
+    private void init() {
+        setSupportActionBar(binding.toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle(R.string.title_find_match);
 
-
-        float target = getIntent().getFloatExtra(TARGET_MATCH_VALUE, 10000f);
-        matchText.setText(getString(R.string.select_matches, (int) target));
-
-        recyclerView.setHasFixedSize(true);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        List<MatchItem> items = buildMockData();
-        final MatchAdapter adapter = new MatchAdapter(items);
-
-        recyclerView.setAdapter(adapter);
+        targetAmount = getIntent().getFloatExtra(TARGET_MATCH_VALUE, 495f);
     }
 
+    // Setting up the RecyclerView and Adapter
+    private void setupRecyclerView() {
+        binding.recyclerView.setHasFixedSize(true);
+        binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        List<MatchItem> items = buildMockData();
+        MatchAdapter adapter = new MatchAdapter(items);
+
+        // Remaining total is derived from selected items, not stored directly.
+        adapter.setOnMatchSelectionChangedListener(selectedTotal ->
+                updateRemainingTotal(targetAmount - selectedTotal));
+
+        binding.recyclerView.setAdapter(adapter);
+
+        // Auto-selection only when there is a single exact match (avoids ambiguity).
+        MatchItem uniqueExactMatch = MatchFinder.findUniqueExactMatch(items, targetAmount);
+        if (uniqueExactMatch != null) {
+            adapter.setSelected(uniqueExactMatch, true);
+        } else {
+            updateRemainingTotal(targetAmount);
+        }
+    }
+
+    // Negative remaining values are allowed to surface over-selection in the UI.
+    private void updateRemainingTotal(float remaining) {
+        binding.setRemainingText(getString(R.string.select_matches, remaining));
+    }
+
+    // Mock data for the Invoice
     private List<MatchItem> buildMockData() {
         List<MatchItem> items = new ArrayList<>();
         items.add(new MatchItem("City Limousines", "30 Aug", 249.00f, "Sales Invoice"));
