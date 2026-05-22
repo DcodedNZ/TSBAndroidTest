@@ -72,9 +72,13 @@ Come ready to walk us through your thinking during the interview.
 ## Additional
 - I’ve kept the remaining amount allowing negative values for now, as it clearly surfaces over-selection in the UI. An alternative approach would be to prevent the value from going below zero or block further selection once the limit is reached, depending on the desired product behaviour.
 
-I have added Junit test for the possible tests for the logics and UI.
+- Since the existing project was representing money as Float, but in production level i would prefer BigDecimal to keep the amount accurate.
+- I have added Junit test for the possible tests for the logics and UI.
+- I have binded the view and data for simple and maintainable way using View binding and Data binding.
+- Although I’m comfortable with Kotlin, I chose to continue in Java because the existing project structure and implementation were already Java-based.
 
-Task 3 - 
-I would first filter out any records greater than the target amount to reduce the search space, and optionally sort the remaining values in accending or decending order to improve pruning efficiency. However, since this is not a contiguous subarray problem, a sliding window approach would not be sufficient. The correct approach will be a subset-sum style backtracking algorithm that explores include/exclude decisions for each record. I would also add pruning when the running total exceeds the target to improve performance.
+## Task 3
 
-O(2ⁿ) in the worst case // However, with filtering, sorting, and pruning, the practical performance is often much better for Dataset. 
+- I would first filter out any records greater than the target amount to reduce the search space, and optionally sort the remaining values in accending or decending order to improve pruning efficiency. However, since this is not a contiguous subarray problem, a sliding window approach would not be sufficient. The correct approach will be a subset-sum style backtracking algorithm that explores include/exclude decisions for each record. I would also add pruning when the running total exceeds the target to improve performance.
+
+- O(2ⁿ) in the worst case // However, with filtering, sorting, and pruning, the practical performance is often much better for Dataset. 

@@ -8,7 +8,9 @@ public final class MatchFinder {
     }
 
     /**
-     * @return the sole exact match, or null if zero or more than one match
+     * Auto-selection is applied only when there is a single exact match to avoid ambiguity.
+     *
+     * the sole exact match, or null if zero or more than one match
      */
     public static MatchItem findUniqueExactMatch(List<MatchItem> items, float target) {
         MatchItem match = null;
@@ -18,7 +20,7 @@ public final class MatchFinder {
                 match = item;
                 matchCount++;
                 if (matchCount > 1) {
-                    return null;
+                    return null; // More than one match — do not auto-select
                 }
             }
         }

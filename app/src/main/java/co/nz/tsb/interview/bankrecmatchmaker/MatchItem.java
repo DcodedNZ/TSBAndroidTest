@@ -6,9 +6,11 @@ public class MatchItem {
 
     private static long nextId = 0;
 
+    // Item identity is based on a stable ID to avoid issues with list position changes.
     private final long id;
     private final String paidTo;
     private final String transactionDate;
+    // Float used for simplicity; compare/format via AmountUtils to mitigate precision issues.
     private final float total;
     private final String docType;
 
@@ -40,6 +42,7 @@ public class MatchItem {
         return docType;
     }
 
+    /** Equality by stable id so selection survives list reorder/filter. */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
