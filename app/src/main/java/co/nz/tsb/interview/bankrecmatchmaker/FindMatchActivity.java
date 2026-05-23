@@ -15,29 +15,42 @@ public class FindMatchActivity extends AppCompatActivity {
 
     public static final String TARGET_MATCH_VALUE = "co.nz.tsb.interview.target_match_value";
 
+    private float currentTarget;
+    private TextView matchText;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_find_match);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
-        TextView matchText = findViewById(R.id.match_text);
+        matchText = findViewById(R.id.match_text);
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
 
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle(R.string.title_find_match);
 
-
-        float target = getIntent().getFloatExtra(TARGET_MATCH_VALUE, 10000f);
-        matchText.setText(getString(R.string.select_matches, (int) target));
+        currentTarget = getIntent().getFloatExtra(TARGET_MATCH_VALUE, 10000f);
+        updateTargetDisplay();
 
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         List<MatchItem> items = buildMockData();
-        final MatchAdapter adapter = new MatchAdapter(items);
+        final MatchAdapter adapter = new MatchAdapter(items, (amount, isSelected) -> {
+            if (isSelected) {
+                currentTarget -= amount;
+            } else {
+                currentTarget += amount;
+            }
+            updateTargetDisplay();
+        });
 
         recyclerView.setAdapter(adapter);
+    }
+
+    private void updateTargetDisplay() {
+        matchText.setText(getString(R.string.select_matches, String.valueOf(currentTarget)));
     }
 
     private List<MatchItem> buildMockData() {
