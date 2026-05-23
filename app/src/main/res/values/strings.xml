@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">TSBAndroidExercise</string>
-    <string name="select_matches">Select matches: %d to match</string>
+    <string name="select_matches">Select matches: %.2f to match</string>
     <string name="title_find_match">Find match</string>
+    <string name="hint_target_value">e.g. 1000.00</string>
+    <string name="label_enter_target">Enter Target Match Value</string>
+    <string name="btn_start_finding">Start Finding Matches</string>
 </resources>

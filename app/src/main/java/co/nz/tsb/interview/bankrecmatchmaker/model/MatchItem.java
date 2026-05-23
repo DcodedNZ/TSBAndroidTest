@@ -1,18 +1,20 @@
-package co.nz.tsb.interview.bankrecmatchmaker;
+package co.nz.tsb.interview.bankrecmatchmaker.model;
 
 public class MatchItem {
 
     private final String paidTo;
     private final String transactionDate;
-    private final float total;
+    private final double total;
     private final String docType;
+    private boolean isSelected;
 
 
-    public MatchItem(String paidTo, String transactionDate, float total, String docType) {
+    public MatchItem(String paidTo, String transactionDate, double total, String docType) {
         this.paidTo = paidTo;
         this.transactionDate = transactionDate;
         this.total = total;
         this.docType = docType;
+        this.isSelected = false;
     }
 
     public String getPaidTo() {
@@ -23,7 +25,7 @@ public class MatchItem {
         return transactionDate;
     }
 
-    public float getTotal() {
+    public double getTotal() {
         return total;
     }
 
@@ -31,4 +33,11 @@ public class MatchItem {
         return docType;
     }
 
+    public boolean isSelected() {
+        return isSelected;
+    }
+
+    public void setSelected(boolean selected) {
+        isSelected = selected;
+    }
 }

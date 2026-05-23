@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<co.nz.tsb.interview.bankrecmatchmaker.CheckedListItem
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="horizontal"
     android:paddingLeft="@dimen/default_content_padding"
     android:paddingRight="@dimen/default_content_padding"
-    android:gravity="center_vertical">
+    android:gravity="center_vertical"
+    android:baselineAligned="false">
+
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:id="@+id/checkbox"
+        android:layout_width="@dimen/touchable_item_min_dimension"
+        android:layout_height="@dimen/touchable_item_min_dimension"
+        android:background="@null"
+        android:gravity="center"
+        android:clickable="false"
+        android:focusable="false" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/list_item_height"
         android:orientation="vertical"
         android:layout_weight="1"
@@ -60,4 +71,4 @@
 
     </LinearLayout>
 
-</co.nz.tsb.interview.bankrecmatchmaker.CheckedListItem>
+</LinearLayout>
