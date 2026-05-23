@@ -1,6 +1,6 @@
 package co.nz.tsb.interview.bankrecmatchmaker;
 
-import android.util.Log;
+import java.util.Locale;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,10 +14,8 @@ import java.util.List;
 
 public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> {
 
-    private static final String TAG = MatchAdapter.class.getSimpleName();
-
     public interface OnMatchItemSelectedListener {
-        void onItemSelected(float amount, boolean isSelected);
+        void onItemSelected(double amount, boolean isSelected);
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -39,7 +37,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
 
         public void bind(MatchItem matchItem) {
             mainText.setText(matchItem.getPaidTo());
-            total.setText(String.valueOf(matchItem.getTotal()));
+            total.setText(String.format(Locale.getDefault(), "%.2f", matchItem.getTotal()));
             subtextLeft.setText(matchItem.getTransactionDate());
             subtextRight.setText(matchItem.getDocType());
         }
@@ -69,14 +67,8 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
         holder.itemView.setOnClickListener(v -> {
             holder.checkBox.toggle();
             boolean isChecked = holder.checkBox.isChecked();
-            String totalText = holder.total.getText().toString();
-            try {
-                float totalValue = Float.parseFloat(totalText);
-                if (listener != null) {
-                    listener.onItemSelected(totalValue, isChecked);
-                }
-            } catch (NumberFormatException e) {
-                Log.e(TAG, "Error parsing total value: " + totalText, e);
+            if (listener != null) {
+                listener.onItemSelected(matchItem.getTotal(), isChecked);
             }
         });
     }

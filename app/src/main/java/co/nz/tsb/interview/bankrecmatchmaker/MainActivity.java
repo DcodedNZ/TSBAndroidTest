@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             try {
-                float targetValue = Float.parseFloat(valueStr);
+                double targetValue = Double.parseDouble(valueStr);
                 Intent intent = new Intent(this, FindMatchActivity.class);
                 intent.putExtra(FindMatchActivity.TARGET_MATCH_VALUE, targetValue);
                 startActivity(intent);

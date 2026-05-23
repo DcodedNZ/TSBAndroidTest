@@ -4,11 +4,11 @@ public class MatchItem {
 
     private final String paidTo;
     private final String transactionDate;
-    private final float total;
+    private final double total;
     private final String docType;
 
 
-    public MatchItem(String paidTo, String transactionDate, float total, String docType) {
+    public MatchItem(String paidTo, String transactionDate, double total, String docType) {
         this.paidTo = paidTo;
         this.transactionDate = transactionDate;
         this.total = total;
@@ -23,7 +23,7 @@ public class MatchItem {
         return transactionDate;
     }
 
-    public float getTotal() {
+    public double getTotal() {
         return total;
     }
 
