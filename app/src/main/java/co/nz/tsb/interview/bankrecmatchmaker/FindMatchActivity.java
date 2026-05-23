@@ -49,6 +49,12 @@ public class FindMatchActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
     }
 
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
+    }
+
     private void updateTargetDisplay() {
         matchText.setText(getString(R.string.select_matches, String.valueOf(currentTarget)));
     }
