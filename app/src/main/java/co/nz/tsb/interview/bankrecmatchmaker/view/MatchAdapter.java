@@ -1,4 +1,4 @@
-package co.nz.tsb.interview.bankrecmatchmaker;
+package co.nz.tsb.interview.bankrecmatchmaker.view;
 
 import java.util.Locale;
 import android.view.LayoutInflater;
@@ -11,6 +11,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+
+import co.nz.tsb.interview.bankrecmatchmaker.model.MatchItem;
+import co.nz.tsb.interview.bankrecmatchmaker.R;
 
 public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> {
 
@@ -40,6 +43,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
             total.setText(String.format(Locale.getDefault(), "%.2f", matchItem.getTotal()));
             subtextLeft.setText(matchItem.getTransactionDate());
             subtextRight.setText(matchItem.getDocType());
+            checkBox.setChecked(matchItem.isSelected());
         }
 
     }
@@ -65,10 +69,11 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
         MatchItem matchItem = matchItems.get(position);
         holder.bind(matchItem);
         holder.itemView.setOnClickListener(v -> {
-            holder.checkBox.toggle();
-            boolean isChecked = holder.checkBox.isChecked();
+            boolean newState = !matchItem.isSelected();
+            matchItem.setSelected(newState);
+            holder.checkBox.setChecked(newState);
             if (listener != null) {
-                listener.onItemSelected(matchItem.getTotal(), isChecked);
+                listener.onItemSelected(matchItem.getTotal(), newState);
             }
         });
     }

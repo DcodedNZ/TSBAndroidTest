@@ -1,4 +1,4 @@
-package co.nz.tsb.interview.bankrecmatchmaker;
+package co.nz.tsb.interview.bankrecmatchmaker.view;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,6 +8,9 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import co.nz.tsb.interview.bankrecmatchmaker.Config;
+import co.nz.tsb.interview.bankrecmatchmaker.R;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -29,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
             try {
                 double targetValue = Double.parseDouble(valueStr);
                 Intent intent = new Intent(this, FindMatchActivity.class);
-                intent.putExtra(FindMatchActivity.TARGET_MATCH_VALUE, targetValue);
+                intent.putExtra(Config.TARGET_MATCH_VALUE, targetValue);
                 startActivity(intent);
             } catch (NumberFormatException e) {
                 Toast.makeText(this, "Invalid number format", Toast.LENGTH_SHORT).show();
